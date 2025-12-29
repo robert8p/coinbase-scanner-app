@@ -1,0 +1,24 @@
+# Render Blueprint: Streamlit web service.
+# Postgres is OPTIONAL. If you want persistence, create a Render Postgres DB
+# manually and set DATABASE_URL on the service.
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: coinbase-upscore-dashboard
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    autoDeploy: true
+    envVars:
+      - key: APP_PASSWORD
+        sync: false
+      - key: UNIVERSE_SIZE
+        value: "150"
+      - key: MIN_QUOTE_VOL_USD
+        value: "2000000"
+      - key: CANDLE_GRANULARITY_SECONDS
+        value: "300"
+      - key: CANDLE_LOOKBACK_BARS
+        value: "120"
